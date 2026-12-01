@@ -15,25 +15,44 @@ public class GameUI : MonoBehaviour
     private VisualElement energyBarMask;
     private Label promptLabel;
 
+    private VisualElement gameOverOverlay;
+    private VisualElement endShiftOverlay;
+    private bool shiftEndedOrGameOver;
+
     void Awake()
     {
-        UIDocument UIEnergy = GetComponent<UIDocument>();
-        VisualElement root = UIEnergy.rootVisualElement;
+        UIDocument uiDoc = GetComponent<UIDocument>();
+        if (uiDoc == null || uiDoc.rootVisualElement == null)
+        {
+            Debug.LogError("GameUI: Missing UIDocument or rootVisualElement!");
+            return;
+        }
+
+        VisualElement root = uiDoc.rootVisualElement;
         uiRoot = root;
+
+        gameOverOverlay = root.Q<VisualElement>("GameOverOverlay");
+        endShiftOverlay = root.Q<VisualElement>("EndShiftOverlay");
+
+        if (gameOverOverlay == null)
+            Debug.LogWarning("GameUI: Could not find 'GameOverOverlay' in this UIDocument's UXML.");
+        else
+            gameOverOverlay.style.display = DisplayStyle.None;
+
+        if (endShiftOverlay == null)
+            Debug.LogWarning("GameUI: Could not find 'EndShiftOverlay' in this UIDocument's UXML.");
+        else
+            endShiftOverlay.style.display = DisplayStyle.None;
 
         cropsLabel = root.Q<Label>("crop_text_label");
         scoreLabel = root.Q<Label>("Score_Text_Label");
-
         energyBarMask = root.Q<VisualElement>("energy-bar-mask");
 
-        // Use a label named "interact-prompt" from the UXML if there is one,
-        // otherwise build a simple one in code.
         promptLabel = root.Q<Label>("interact-prompt");
         if (promptLabel == null)
             promptLabel = CreatePromptLabel(root);
         promptLabel.style.display = DisplayStyle.None;
 
-        // Same idea for the money text: use "money_text_label" from the UXML if present.
         moneyLabel = root.Q<Label>("money_text_label");
         if (moneyLabel == null)
             moneyLabel = CreateMoneyLabel(root);
@@ -205,5 +224,45 @@ public class GameUI : MonoBehaviour
         }
 
         UpdateDisplay();
+    }
+
+    public void ShowGameOver()
+    {
+        if (shiftEndedOrGameOver) return;
+        shiftEndedOrGameOver = true;
+
+        if (gameOverOverlay != null)
+        {
+            gameOverOverlay.style.display = DisplayStyle.Flex;
+            gameOverOverlay.BringToFront();
+        }
+        else
+        {
+            Debug.LogError("GameUI.ShowGameOver(): gameOverOverlay is null!");
+        }
+
+        Time.timeScale = 0f;
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
+        UnityEngine.Cursor.visible = true;
+    }
+
+    public void ShowEndShift()
+    {
+        if (shiftEndedOrGameOver) return;
+        shiftEndedOrGameOver = true;
+
+        if (endShiftOverlay != null)
+        {
+            endShiftOverlay.style.display = DisplayStyle.Flex;
+            endShiftOverlay.BringToFront();
+        }
+        else
+        {
+            Debug.LogError("GameUI.ShowEndShift(): endShiftOverlay is null!");
+        }
+
+        Time.timeScale = 0f;
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
+        UnityEngine.Cursor.visible = true;
     }
 }

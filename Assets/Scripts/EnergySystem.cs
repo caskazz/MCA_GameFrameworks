@@ -38,6 +38,12 @@ public class EnergySystem : MonoBehaviour
         if (currentEnergy == 0)
         {
             Debug.Log("Player has no health left!");
+
+            EndScreenUI endScreen = FindAnyObjectByType<EndScreenUI>();
+            if (endScreen != null)
+                endScreen.ShowGameOver();
+            else
+                Debug.LogWarning("EnergySystem: No EndScreenUI found in scene!");
         }
     }
 
