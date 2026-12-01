@@ -5,7 +5,7 @@ public class GrabAndThrow : MonoBehaviour
 {
     [SerializeField] private Transform holdPoint;
     [SerializeField] private float throwForce = 8f;
-    [Tooltip("How close a waiting customer must be to hand them the painting.")]
+    
     [SerializeField] private float giveRange = 3f;
     [SerializeField] private bool debugLogs = true;
 
