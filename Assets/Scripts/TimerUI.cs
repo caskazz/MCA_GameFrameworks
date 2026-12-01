@@ -4,12 +4,12 @@ using UnityEngine.UIElements;
 public class TimerUI : MonoBehaviour
 {
     [Header("Real & Shift Durations")]
-    [SerializeField] private float realDurationInSeconds = 300f; // 5 real minutes
-    [SerializeField] private float shiftDurationInHours = 8f;    // 8 simulated shift hours
+    [SerializeField] private float realDurationInSeconds = 300f; 
+    [SerializeField] private float shiftDurationInHours = 8f;    
 
     [Header("Display")]
     [SerializeField] private string timerLabelName = "TimerLabel";
-    [SerializeField] private bool showWholeHoursOnly = true;     // true = "8h", false = "08:00"
+    [SerializeField] private bool showWholeHoursOnly = true;     
     [SerializeField] private ShiftEndController shiftEndController;
 
     private Label timerLabel;
@@ -18,10 +18,9 @@ public class TimerUI : MonoBehaviour
 
     private void OnEnable()
     {
-        // Grab the root VisualElement from the UIDocument on this GameObject
+       
         var root = GetComponent<UIDocument>().rootVisualElement;
 
-        // Find the Label by the 'Name' you gave it in UI Builder
         timerLabel = root.Q<Label>(timerLabelName);
 
         if (timerLabel == null)
@@ -70,14 +69,20 @@ public class TimerUI : MonoBehaviour
     private void OnTimerFinished()
     {
         Debug.Log("Timer finished!");
-        GameUI ui = FindAnyObjectByType<GameUI>();
-        if (ui != null)
-            ui.ShowEndShift();
+
+        if (shiftEndController != null)
+        {
+            shiftEndController.ShowEndShift();
+            return;
+        }
+
+        EndScreenUI endScreen = FindAnyObjectByType<EndScreenUI>();
+        if (endScreen != null)
+            endScreen.ShowEndShift();
         else
-            Debug.LogWarning("TimerUI: No GameUI found in scene!");
+            Debug.LogWarning("TimerUI: No EndScreenUI or ShiftEndController found in scene!");
     }
 
-    // Optional helper methods you can call from other scripts
     public void PauseTimer() => isRunning = false;
     public void ResumeTimer() => isRunning = true;
     public void ResetTimer()

@@ -38,7 +38,6 @@ public class ChildFollower : MonoBehaviour
     private float stateStartTime;
     private Vector3 leaveDirection;
 
-    // Lets the spawner know when this child is gone, so it can keep count.
     public event Action<ChildFollower> Despawned;
 
     void Awake()
@@ -48,7 +47,6 @@ public class ChildFollower : MonoBehaviour
 
     void Start()
     {
-        // Fallback in case the spawner didn't assign a target.
         if (target == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -96,7 +94,7 @@ public class ChildFollower : MonoBehaviour
 
         if (toTarget.magnitude <= stopDistance)
         {
-            // Close enough: stand still but keep facing the target.
+
             Stop();
             FaceDirection(toTarget);
             return;
@@ -110,7 +108,6 @@ public class ChildFollower : MonoBehaviour
         state = State.Leaving;
         stateStartTime = Time.time;
 
-        // Walk away from the target, with some randomness.
         Vector3 away = rb.position - target.position;
         away.y = 0f;
         if (away.sqrMagnitude < 0.001f) away = transform.forward;
@@ -140,7 +137,7 @@ public class ChildFollower : MonoBehaviour
         }
 
         Vector3 velocity = direction.normalized * speed;
-        velocity.y = rb.linearVelocity.y; // keep gravity working
+        velocity.y = rb.linearVelocity.y;
         rb.linearVelocity = velocity;
 
         FaceDirection(direction);
@@ -160,7 +157,6 @@ public class ChildFollower : MonoBehaviour
         rb.MoveRotation(Quaternion.Euler(0f, targetRot.eulerAngles.y, 0f));
     }
 
-    // Works whether the child's collider is a trigger or a solid collider.
     void OnTriggerStay(Collider other)
     {
         TryDamage(other);

@@ -34,7 +34,6 @@ public class AudioManager : MonoBehaviour
         sfxSource = CreateSource(null, sfxVolume);
     }
 
-    // Creates a 2D audio source and optionally starts it right away.
     AudioSource CreateSource(AudioClip clip, float volume, bool play = false)
     {
         AudioSource source = gameObject.AddComponent<AudioSource>();
@@ -50,7 +49,6 @@ public class AudioManager : MonoBehaviour
         return source;
     }
 
-    // Call every frame: the painting loop plays only while painting is true.
     public void SetPainting(bool painting)
     {
         if (paintingSource.clip == null || painting == paintingSource.isPlaying) return;

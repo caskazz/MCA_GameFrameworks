@@ -17,16 +17,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Jump",
-                    "type": "Button",
-                    "id": "73b35b2d-720b-40ec-bca9-207352614a4b",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "GrabInteraction",
                     "type": "Button",
                     "id": "3f0e9eb4-941a-47e3-8ca6-6c214cfa7fce",
@@ -40,16 +30,6 @@
                     "name": "Run",
                     "type": "Button",
                     "id": "dcfa7cd2-fdaa-4684-9dbe-9dbaa1e6ea34",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Attack",
-                    "type": "Button",
-                    "id": "f7d9d62c-4ff4-4b92-a9cb-aef445e69d6c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -135,17 +115,6 @@
                 },
                 {
                     "name": "",
-                    "id": "c73b264b-b771-4eec-83a0-249526be0efc",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "072c2057-6b9f-481c-8037-53518aee6a7d",
                     "path": "<Keyboard>/e",
                     "interactions": "",
@@ -163,17 +132,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Run",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "8b67f72e-2df9-46b8-8faf-9b06b7a78f19",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

@@ -48,8 +48,6 @@ public class GrabAndThrow : MonoBehaviour
         }
     }
 
-    // Returns true if the interaction was used on a waiting customer
-    // (so we don't throw the painting at them).
     bool TryGiveToCustomer()
     {
         Customer customer = Customer.FindWaitingNear(transform.position, giveRange);
@@ -87,7 +85,7 @@ public class GrabAndThrow : MonoBehaviour
                 return true;
 
             case Customer.DeliveryResult.WrongPainting:
-                // Customer refused it, keep holding the painting.
+
                 return true;
 
             default:
@@ -119,7 +117,6 @@ public class GrabAndThrow : MonoBehaviour
             rb.isKinematic = true;
         }
 
-        // Disable every collider on the object (including children) while it is held.
         heldColliders = heldObject.GetComponentsInChildren<Collider>();
         foreach (Collider col in heldColliders)
             col.enabled = false;
@@ -166,7 +163,7 @@ public class GrabAndThrow : MonoBehaviour
         if (!other.CompareTag("PickUp"))
             return;
 
-        // If the collider is on a child, grab the whole object (the one with the Rigidbody).
+
         nearbyObject = other.attachedRigidbody != null
             ? other.attachedRigidbody.gameObject
             : other.gameObject;

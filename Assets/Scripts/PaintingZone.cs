@@ -60,15 +60,12 @@ public class PaintingZone : MonoBehaviour
     {
         if (playerController == null || playerEnergy == null || completed) return;
 
-        // The key itself is handled by the Player Input, which tells PlayerController whether it's held.
         if (!playerController.IsPaintHeld) return;
 
         progress = Mathf.Clamp01(progress + Time.deltaTime / paintDuration);
 
-        // Tell the player they are painting this frame (drives the animation and slows movement).
         playerController.NotifyPainting();
 
-        // Give energy gradually, whole points at a time.
         int shouldHaveGiven = Mathf.FloorToInt(progress * energyReward + 0.0001f);
         int toGive = shouldHaveGiven - energyGiven;
         if (toGive > 0)
@@ -114,11 +111,9 @@ public class PaintingZone : MonoBehaviour
         completed = true;
         gameUI?.HidePrompt();
 
-        // Swap to the exact final material so textures etc. are fully correct.
         if (paintingRenderer != null && currentEndMaterial != null)
             paintingRenderer.sharedMaterial = currentEndMaterial;
 
-        // Leave the finished painting visible for a moment, then start over.
         if (finishedDisplayTime > 0f)
             Invoke(nameof(ResetPainting), finishedDisplayTime);
         else
@@ -131,14 +126,12 @@ public class PaintingZone : MonoBehaviour
         energyGiven = 0;
         completed = false;
 
-        // Pick the material this round will end with (a different one than last time when possible).
         currentEndMaterial = PickEndMaterial();
 
         if (paintingRenderer != null && unpaintedMaterial != null)
         {
             Material oldBlend = blendMaterial;
 
-            // .material creates a per-object copy we can blend without touching the asset.
             paintingRenderer.sharedMaterial = unpaintedMaterial;
             blendMaterial = paintingRenderer.material;
 
@@ -146,7 +139,6 @@ public class PaintingZone : MonoBehaviour
                 Destroy(oldBlend);
         }
 
-        // If the player is standing in the zone when it resets, show the prompt again.
         if (playerEnergy != null && playerController != null)
             gameUI?.ShowPrompt(GetPrompt());
     }
@@ -170,7 +162,6 @@ public class PaintingZone : MonoBehaviour
     {
         if (blendMaterial == null || unpaintedMaterial == null || currentEndMaterial == null) return;
 
-        // Blends colors and numeric properties (textures are not blended).
         blendMaterial.Lerp(unpaintedMaterial, currentEndMaterial, progress);
     }
 }

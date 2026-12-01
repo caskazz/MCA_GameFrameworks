@@ -379,7 +379,7 @@ GameObject:
   - component: {fileID: 51867202}
   - component: {fileID: 51867201}
   m_Layer: 5
-  m_Name: UI
+  m_Name: Energybg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1064,7 +1064,7 @@ GameObject:
   m_Component:
   - component: {fileID: 298001870}
   m_Layer: 0
-  m_Name: UIS
+  m_Name: UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1278,7 +1278,7 @@ GameObject:
   - component: {fileID: 397191007}
   - component: {fileID: 397191006}
   m_Layer: 0
-  m_Name: CostumerSpawn
+  m_Name: CustomerSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3216,7 +3216,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.9999999, z: 1}
   m_Center: {x: 0, y: -0.000000059604645, z: 0}
---- !u!1 &1965327085
+--- !u!1 &1940181405
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3224,112 +3224,51 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1965327086}
-  - component: {fileID: 1965327089}
-  - component: {fileID: 1965327088}
-  - component: {fileID: 1965327087}
+  - component: {fileID: 1940181407}
+  - component: {fileID: 1940181406}
   m_Layer: 0
-  m_Name: PlayerBody
+  m_Name: Audio Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &1965327086
+  m_IsActive: 1
+--- !u!114 &1940181406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940181405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2e4c611d40acf149b277a8aed0ca951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  ambienceClip: {fileID: 8300000, guid: c3e97391a43744845bee1211026ed748, type: 3}
+  ambienceVolume: 0.4
+  musicClip: {fileID: 8300000, guid: ff0324a6a44369c449d9191db9d94173, type: 3}
+  musicVolume: 0.09
+  paintingLoopClip: {fileID: 8300000, guid: c943d332866322348b131b2404da984b, type: 3}
+  pickUpClip: {fileID: 8300000, guid: 11b978a03e726e34dbe61da344898537, type: 3}
+  soldClip: {fileID: 8300000, guid: f21b7d16498b67a4cab7edffd4134685, type: 3}
+  sfxVolume: 0.8
+  pitchVariation: 0.05
+--- !u!4 &1940181407
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1965327085}
+  m_GameObject: {fileID: 1940181405}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.40184, y: 1.55294, z: 0.53346}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1969337529}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &1965327087
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1965327085}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1965327088
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1965327085}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1965327089
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1965327085}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1969337525
 GameObject:
   m_ObjectHideFlags: 0
@@ -3395,22 +3334,6 @@ MonoBehaviour:
     m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1969337530}
-        m_TargetAssemblyTypeName: PlayerControllet, Assembly-CSharp
-        m_MethodName: Jump
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 73b35b2d-720b-40ec-bca9-207352614a4b
-    m_ActionName: 'Player/Jump[/Keyboard/space]'
-  - m_PersistentCalls:
-      m_Calls:
       - m_Target: {fileID: 1969337532}
         m_TargetAssemblyTypeName: GrabAndThrow, Assembly-CSharp
         m_MethodName: Interact
@@ -3441,10 +3364,6 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: dcfa7cd2-fdaa-4684-9dbe-9dbaa1e6ea34
     m_ActionName: 'Player/Run[/Keyboard/shift]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: f7d9d62c-4ff4-4b92-a9cb-aef445e69d6c
-    m_ActionName: 'Player/Attack[/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 8eee3f81-2011-4819-921a-5504c85d1f29
@@ -3537,7 +3456,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1965327086}
   - {fileID: 1709720212}
   - {fileID: 1443212942}
   - {fileID: 1052983359}
@@ -3560,7 +3478,6 @@ MonoBehaviour:
   faceMoveDirection: 1
   moveSpeed: 5
   runMultiplier: 1.8
-  jumpForce: 5
   paintingSpeedMultiplier: 0.5
   paintActionName: Paint
   animator: {fileID: 1709720214}
@@ -4271,58 +4188,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &2128728248
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2128728250}
-  - component: {fileID: 2128728249}
-  m_Layer: 0
-  m_Name: ChildSpawn
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2128728249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128728248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98ddda422eb55f84db869da7f9ba5e1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChildSpawner
-  childPrefab: {fileID: 0}
-  target: {fileID: 0}
-  spawnPoints: []
-  minSpawnDistance: 15
-  maxSpawnDistance: 25
-  spawnIntervalRange: {x: 5, y: 15}
-  maxActiveChildren: 3
-  spawnChance: 0.7
---- !u!4 &2128728250
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128728248}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.83, y: 0.585, z: -9.16}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2591192467090419
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -10457,11 +10322,12 @@ SceneRoots:
   m_Roots:
   - {fileID: 94970786}
   - {fileID: 2124647173}
+  - {fileID: 1714716452}
+  - {fileID: 1940181407}
   - {fileID: 274588062280921025}
   - {fileID: 102712170}
   - {fileID: 1969337529}
   - {fileID: 298001870}
-  - {fileID: 2128728250}
   - {fileID: 397191007}
   - {fileID: 694120665}
   - {fileID: 679162039}
@@ -10469,4 +10335,3 @@ SceneRoots:
   - {fileID: 2062469036}
   - {fileID: 669105106}
   - {fileID: 1383343736}
-  - {fileID: 1714716452}

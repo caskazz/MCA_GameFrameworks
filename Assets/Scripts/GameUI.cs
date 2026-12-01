@@ -4,10 +4,8 @@ using UnityEngine.UIElements;
 
 public class GameUI : MonoBehaviour
 {
-    private Label cropsLabel;
     private Label scoreLabel;
     private Label moneyLabel;
-    private int totalCropsPlaced = 0;
     private int totalScore = 0;
     private int totalMoney = 0;
 
@@ -44,7 +42,6 @@ public class GameUI : MonoBehaviour
         else
             endShiftOverlay.style.display = DisplayStyle.None;
 
-        cropsLabel = root.Q<Label>("crop_text_label");
         scoreLabel = root.Q<Label>("Score_Text_Label");
         energyBarMask = root.Q<VisualElement>("energy-bar-mask");
 
@@ -91,7 +88,6 @@ public class GameUI : MonoBehaviour
         return label;
     }
 
-    // ---------- Speech bubbles (one per customer) ----------
 
     public Label CreateSpeechBubble()
     {
@@ -120,7 +116,6 @@ public class GameUI : MonoBehaviour
         return bubble;
     }
 
-    // Shows the bubble with the given text above a point in the world, or hides it if the text is empty.
     public void UpdateSpeechBubble(Label bubble, Vector3 worldPosition, string text)
     {
         if (bubble == null || uiRoot == null || uiRoot.panel == null) return;
@@ -132,7 +127,6 @@ public class GameUI : MonoBehaviour
             return;
         }
 
-        // Hide it when the point is behind the camera.
         Vector3 viewport = cam.WorldToViewportPoint(worldPosition);
         if (viewport.z <= 0f)
         {
@@ -159,7 +153,6 @@ public class GameUI : MonoBehaviour
             bubble.RemoveFromHierarchy();
     }
 
-    // ---------- Prompt, bars and numbers ----------
 
     public void ShowPrompt(string text)
     {
@@ -184,16 +177,8 @@ public class GameUI : MonoBehaviour
         }
     }
 
-    public void UpdateCropsPlaced(int cropsPlaced)
-    {
-        totalCropsPlaced = cropsPlaced;
-        UpdateDisplay();
-    }
-
     public void UpdateDisplay()
     {
-        if (cropsLabel != null)
-            cropsLabel.text = "Crops placed: " + totalCropsPlaced;
 
         if (scoreLabel != null)
             scoreLabel.text = "Score: " + totalScore;

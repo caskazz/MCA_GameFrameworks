@@ -42,23 +42,21 @@ public class Customer : MonoBehaviour
     private float waitStartTime;
     private float leaveStartTime;
 
-    // Only one customer at a time walks up to the player.
     private static Customer currentBuyer;
-
-    // Customers standing next to the player, waiting for their painting.
     private static readonly List<Customer> waitingCustomers = new List<Customer>();
 
     public event System.Action<Customer> Despawned;
 
+    private static int soldPaintingsCount = 0;
+    private const int PaintingsToFinishShift = 4;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-
-        // Stop physics from tipping the customer over.
         rb.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        soldPaintingsCount = 0;
     }
 
-    // Called by the spawner right after the customer is created.
     public void Initialize(Transform player, Transform[] browsePoints, Transform exit)
     {
         target = player;
@@ -80,7 +78,6 @@ public class Customer : MonoBehaviour
         browseEndTime = Time.time + Random.Range(browseDurationRange.x, browseDurationRange.y);
     }
 
-    // Customers walk through each other, so they can never block one another.
     void IgnoreOtherCustomers()
     {
         Collider[] mine = GetComponentsInChildren<Collider>();
@@ -121,12 +118,10 @@ public class Customer : MonoBehaviour
 
     void LateUpdate()
     {
-        // Keep the speech bubble on screen above the customer's head.
         if (gameUI != null && speechBubble != null)
             gameUI.UpdateSpeechBubble(speechBubble, transform.position + speechOffset, currentSpeech);
     }
 
-    // ---------- Browsing ----------
 
     void UpdateBrowsing()
     {
@@ -148,7 +143,6 @@ public class Customer : MonoBehaviour
             return;
         }
 
-        // Stand in front of the painting for a while, facing it.
         if (isLooking)
         {
             if (Time.time < lookUntil)
@@ -188,9 +182,6 @@ public class Customer : MonoBehaviour
         return next;
     }
 
-    // ---------- Buying ----------
-
-    // Returns false if another customer is being served, so we try again later.
     bool TryStartApproach()
     {
         if (target == null)
@@ -253,7 +244,6 @@ public class Customer : MonoBehaviour
         }
     }
 
-    // Finds the closest waiting customer within range of a position (used by GrabAndThrow).
     public static Customer FindWaitingNear(Vector3 position, float range)
     {
         Customer best = null;
@@ -272,7 +262,6 @@ public class Customer : MonoBehaviour
         return best;
     }
 
-    // Called by GrabAndThrow when the player hands over a painting.
     public DeliveryResult ReceivePainting(PaintingItem painting)
     {
         if (state != State.Waiting || painting == null)
@@ -287,6 +276,14 @@ public class Customer : MonoBehaviour
         if (gameUI != null)
             gameUI.AddMoney(painting.Price);
 
+        soldPaintingsCount++;
+        if (soldPaintingsCount >= 4)
+        {
+            ShiftEndController shiftEnd = FindAnyObjectByType<ShiftEndController>();
+            if (shiftEnd != null)
+                shiftEnd.ShowEndShift();
+        }
+
         if (playerEnergy != null)
             playerEnergy.TakeDamage(energyCost);
 
@@ -295,11 +292,9 @@ public class Customer : MonoBehaviour
         return DeliveryResult.Accepted;
     }
 
-    // ---------- Leaving ----------
 
     void StartLeaving()
     {
-        // Customers who only browsed leave quietly.
         if (state == State.Browsing)
             currentSpeech = "";
 
@@ -346,7 +341,7 @@ public class Customer : MonoBehaviour
         }
 
         Vector3 velocity = direction.normalized * speed;
-        velocity.y = rb.linearVelocity.y; // keep gravity working
+        velocity.y = rb.linearVelocity.y;
         rb.linearVelocity = velocity;
 
         FaceDirection(direction);

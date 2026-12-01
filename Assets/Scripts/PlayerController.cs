@@ -8,7 +8,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private bool faceMoveDirection = true;
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float runMultiplier = 1.8f;
-    [SerializeField] private float jumpForce = 5f;
 
     [Header("Painting")]
     [Tooltip("Movement speed multiplier while painting. Set to 0 to lock movement.")]
@@ -25,13 +24,10 @@ public class PlayerController : MonoBehaviour
     private bool isRunning;
     private bool isPaintHeld;
 
-    //Every frame the player is painting the painting zone calls it
     private int lastPaintFrame = -10;
 
-    // this is true while the Q is held down 
     public bool IsPaintHeld => isPaintHeld;
 
-    // Is true when Q is held in painting zone and painting is being painted
     public bool IsPainting => Time.frameCount - lastPaintFrame <= 1;
 
     void Awake()
@@ -55,18 +51,15 @@ public class PlayerController : MonoBehaviour
     {
         UpdateAnimator();
 
-        // The painting sound only plays while painting 
         if (AudioManager.Instance != null)
             AudioManager.Instance.SetPainting(IsPainting);
     }
 
-    // Called by PaintingZone each frame the paint key is held and the painting progresses.
     public void NotifyPainting()
     {
         lastPaintFrame = Time.frameCount;
     }
 
-    // The key bound to the paint action, for the on-screen prompt.
     public string GetPaintKeyName()
     {
         if (playerInput != null && playerInput.actions != null)
@@ -79,7 +72,6 @@ public class PlayerController : MonoBehaviour
         return "the paint key";
     }
 
-    // --- Input System callbacks (wired in the Player Input component) ---
     public void Move(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
@@ -93,23 +85,7 @@ public class PlayerController : MonoBehaviour
             isRunning = false;
     }
 
-    public void Attack(InputAction.CallbackContext context)
-    {
-        if (context.performed && animator != null)
-            animator.SetTrigger("Attack");
-    }
 
-    public void Jump(InputAction.CallbackContext context)
-    {
-        if (context.performed && isGrounded)
-        {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            if (animator != null)
-                animator.SetTrigger("Jump");
-        }
-    }
-
-    //Paints when Q is held
     public void Paint(InputAction.CallbackContext context)
     {
         if (context.performed)
