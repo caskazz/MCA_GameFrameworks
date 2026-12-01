@@ -1,13 +1,8 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider))]
 public class PaintingZone : MonoBehaviour
 {
-    [Header("Input")]
-    [Tooltip("The 'Paint' action from your Input Actions asset (bound to Q).")]
-    [SerializeField] private InputActionReference paintAction;
-
     [Header("Painting")]
     [SerializeField] private Renderer paintingRenderer;
     [Tooltip("Material the painting starts with. If empty, the renderer's current material is used.")]
@@ -27,6 +22,7 @@ public class PaintingZone : MonoBehaviour
 
     private GameUI gameUI;
     private EnergySystem playerEnergy;
+    private PlayerController playerController;
     private Material blendMaterial;
     private Material currentEndMaterial;
     private float progress;
@@ -49,25 +45,9 @@ public class PaintingZone : MonoBehaviour
         ResetPainting();
     }
 
-    void OnEnable()
-    {
-        // The Player Input component normally enables the action already; this is a safety net.
-        if (paintAction != null && !paintAction.action.enabled)
-            paintAction.action.Enable();
-    }
-
     void Start()
     {
         gameUI = FindAnyObjectByType<GameUI>();
-
-        if (paintAction == null)
-        {
-            Debug.LogWarning("PaintingZone: no Paint action assigned on " + name);
-            return;
-        }
-
-        string key = paintAction.action.GetBindingDisplayString();
-        promptText = promptText.Replace("{key}", key);
     }
 
     void OnDestroy()
@@ -78,10 +58,15 @@ public class PaintingZone : MonoBehaviour
 
     void Update()
     {
-        if (playerEnergy == null || completed) return;
-        if (paintAction == null || !paintAction.action.IsPressed()) return;
+        if (playerController == null || playerEnergy == null || completed) return;
+
+        // The key itself is handled by the Player Input, which tells PlayerController whether it's held.
+        if (!playerController.IsPaintHeld) return;
 
         progress = Mathf.Clamp01(progress + Time.deltaTime / paintDuration);
+
+        // Tell the player they are painting this frame (drives the animation and slows movement).
+        playerController.NotifyPainting();
 
         // Give energy gradually, whole points at a time.
         int shouldHaveGiven = Mathf.FloorToInt(progress * energyReward + 0.0001f);
@@ -103,8 +88,10 @@ public class PaintingZone : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         playerEnergy = other.GetComponentInParent<EnergySystem>();
-        if (playerEnergy != null && !completed)
-            gameUI?.ShowPrompt(promptText);
+        playerController = other.GetComponentInParent<PlayerController>();
+
+        if (playerEnergy != null && playerController != null && !completed)
+            gameUI?.ShowPrompt(GetPrompt());
     }
 
     void OnTriggerExit(Collider other)
@@ -112,7 +99,14 @@ public class PaintingZone : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         playerEnergy = null;
+        playerController = null;
         gameUI?.HidePrompt();
+    }
+
+    string GetPrompt()
+    {
+        string key = playerController != null ? playerController.GetPaintKeyName() : "the paint key";
+        return promptText.Replace("{key}", key);
     }
 
     void CompletePainting()
@@ -153,8 +147,8 @@ public class PaintingZone : MonoBehaviour
         }
 
         // If the player is standing in the zone when it resets, show the prompt again.
-        if (playerEnergy != null)
-            gameUI?.ShowPrompt(promptText);
+        if (playerEnergy != null && playerController != null)
+            gameUI?.ShowPrompt(GetPrompt());
     }
 
     Material PickEndMaterial()

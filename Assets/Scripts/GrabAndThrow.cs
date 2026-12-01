@@ -78,6 +78,9 @@ public class GrabAndThrow : MonoBehaviour
         switch (result)
         {
             case Customer.DeliveryResult.Accepted:
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySold();
+
                 Destroy(heldObject);
                 heldObject = null;
                 heldColliders = null;
@@ -124,6 +127,9 @@ public class GrabAndThrow : MonoBehaviour
         heldObject.transform.SetParent(holdPoint);
         heldObject.transform.localPosition = Vector3.zero;
         heldObject.transform.localRotation = Quaternion.identity;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPickUp();
     }
 
 
