@@ -118,13 +118,13 @@ public class EnemyLogic : MonoBehaviour
 
         if (Time.time - lastHitTime < hitCooldown) return;
 
-        //HealthSystem health = other.GetComponent<HealthSystem>();
+        /* HealthSystem health = other.GetComponent<HealthSystem>();
 
-        //if (health != null)
-        //{
-        //    health.TakeDamage();
-       //     lastHitTime = Time.time;
-        //}
+        if (health != null)
+        {
+            health.TakeDamage();
+          lastHitTime = Time.time;
+        } */
     }
 
     void ReturnToPatrol()
