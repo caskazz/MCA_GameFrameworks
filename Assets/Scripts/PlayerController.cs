@@ -20,7 +20,6 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     private PlayerInput playerInput;
     private Vector2 moveInput;
-    private bool isGrounded;
     private bool isRunning;
     private bool isPaintHeld;
 
@@ -127,14 +126,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void OnCollisionStay(Collision collision)
-    {
-        isGrounded = true;
-    }
-
     void OnCollisionExit(Collision collision)
     {
-        isGrounded = false;
     }
 
     void UpdateAnimator()

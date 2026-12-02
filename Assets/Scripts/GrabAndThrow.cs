@@ -108,6 +108,10 @@ public class GrabAndThrow : MonoBehaviour
         heldObject = nearbyObject;
         nearbyObject = null;
 
+        PaintingItem picked = heldObject.GetComponentInChildren<PaintingItem>();
+        if (picked != null)
+            picked.Grabbed();
+
         Rigidbody rb = heldObject.GetComponent<Rigidbody>();
 
         if (rb != null)
@@ -153,6 +157,13 @@ public class GrabAndThrow : MonoBehaviour
                 ForceMode.Impulse
             );
         }
+
+        PaintingItem thrown = heldObject.GetComponentInChildren<PaintingItem>();
+        if (thrown != null)
+            thrown.Released();
+
+        heldObject = null;
+        heldColliders = null;
 
         heldObject = null;
         heldColliders = null;

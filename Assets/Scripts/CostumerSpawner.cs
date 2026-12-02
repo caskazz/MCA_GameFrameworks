@@ -1,10 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CustomerSpawner : MonoBehaviour
+public class CostumerSpawner : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Customer customerPrefab;
+    [SerializeField] private Customer[] customerPrefabs;
     [SerializeField] private Transform player;
 
     [Header("Store Layout")]
@@ -18,6 +19,8 @@ public class CustomerSpawner : MonoBehaviour
     [Header("Timing")]
     [Tooltip("Random time (seconds) between customer arrivals.")]
     [SerializeField] private Vector2 spawnIntervalRange = new Vector2(10f, 25f);
+    [SerializeField] private float firstSpawnDelay = 2f;
+    [SerializeField] private float invisibleTime = 1f;
     [SerializeField] private int maxCustomers = 4;
     [Range(0f, 1f)]
     [SerializeField] private float spawnChance = 0.8f;
@@ -27,7 +30,7 @@ public class CustomerSpawner : MonoBehaviour
 
     void Start()
     {
-        ScheduleNextSpawn();
+        nextSpawnTime = Time.time + firstSpawnDelay;
     }
 
     void Update()
@@ -37,7 +40,7 @@ public class CustomerSpawner : MonoBehaviour
         ScheduleNextSpawn();
 
         if (activeCustomers.Count >= maxCustomers) return;
-        if (Random.value > spawnChance) return;
+        if (activeCustomers.Count > 0 && Random.value > spawnChance) return;
 
         SpawnCustomer();
     }
@@ -49,12 +52,30 @@ public class CustomerSpawner : MonoBehaviour
 
     void SpawnCustomer()
     {
-        if (customerPrefab == null || entrance == null || player == null) return;
+        if (customerPrefabs == null || customerPrefabs.Length == 0 || entrance == null || player == null) return;
 
-        Customer customer = Instantiate(customerPrefab, entrance.position, entrance.rotation);
+        Customer prefab = customerPrefabs[Random.Range(0, customerPrefabs.Length)];
+        Customer customer = Instantiate(prefab, entrance.position, entrance.rotation);
         customer.Initialize(player, browsePoints, exitPoint != null ? exitPoint : entrance);
         customer.Despawned += OnCustomerDespawned;
         activeCustomers.Add(customer);
+
+        StartCoroutine(HideTemporarily(customer));
+    }
+
+    IEnumerator HideTemporarily(Customer customer)
+    {
+        Renderer[] renderers = customer.GetComponentsInChildren<Renderer>();
+        foreach (Renderer r in renderers)
+            r.enabled = false;
+
+        yield return new WaitForSeconds(invisibleTime);
+
+        foreach (Renderer r in renderers)
+        {
+            if (r != null)
+                r.enabled = true;
+        }
     }
 
     void OnCustomerDespawned(Customer customer)
