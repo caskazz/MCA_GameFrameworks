@@ -883,7 +883,7 @@ MonoBehaviour:
   - {fileID: 1987411720}
   spawnIntervalRange: {x: 10, y: 25}
   firstSpawnDelay: 2
-  invisibleTime: 2
+  invisibleTime: 3
   maxCustomers: 6
   spawnChance: 1
 --- !u!4 &397191007
